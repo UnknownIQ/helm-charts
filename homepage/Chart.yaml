@@ -2,8 +2,8 @@ apiVersion: v2
 name: homepage
 description: A modern, fully static, fast, secure fully proxied, highly customizable application dashboard with integrations for over 100 services and translations into multiple languages.
 type: application
-version: 1.8.8
-appVersion: "v2.2.0"
+version: 1.8.9
+appVersion: "v2.7.0"
 keywords:
   - homepage
   - dashboard
@@ -19,5 +19,4 @@ icon: https://raw.githubusercontent.com/gethomepage/homepage/dev/public/mstile-3
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      breaking: true
-      description: Update homepage to v2.2.0
+      description: Update homepage to v2.7.0 and init busybox to 1.38.0

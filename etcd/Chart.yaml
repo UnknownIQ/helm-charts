@@ -2,8 +2,8 @@ apiVersion: v2
 name: etcd
 description: Production-ready etcd cluster with S3 backup support
 type: application
-version: 0.1.13
-appVersion: "v3.7.1"
+version: 0.1.14
+appVersion: "v3.7.3"
 keywords:
   - etcd
   - database
@@ -20,5 +20,4 @@ icon: https://raw.githubusercontent.com/etcd-io/etcd/main/logos/etcd-horizontal-
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      breaking: true
-      description: Update aws-cli to 2.36.41
+      description: Update etcd to v3.7.3 and aws-cli to 2.39.2
