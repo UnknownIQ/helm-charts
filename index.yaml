@@ -4,6 +4,33 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Update etcd to v3.7.3 and aws-cli to 2.39.2
+    apiVersion: v2
+    appVersion: v3.7.3
+    created: "2026-10-30T17:10:53.040968492Z"
+    description: Production-ready etcd cluster with S3 backup support
+    digest: 915825e38a09552e0759c69f89f6da383438f8548725e83421ea3c0099595597
+    home: https://etcd.io/
+    icon: https://raw.githubusercontent.com/etcd-io/etcd/main/logos/etcd-horizontal-color.svg
+    keywords:
+    - etcd
+    - database
+    - key-value
+    - distributed
+    - backup
+    - s3
+    maintainers:
+    - name: UnknownIQ
+    name: etcd
+    sources:
+    - https://github.com/etcd-io/etcd
+    type: application
+    urls:
+    - https://github.com/UnknownIQ/helm-charts/releases/download/etcd-0.1.14/etcd-0.1.14.tgz
+    version: 0.1.14
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           breaking: true
           description: Update aws-cli to 2.36.41
     apiVersion: v2
@@ -395,6 +422,34 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
+          description: Update homepage to v2.7.0 and init busybox to 1.38.0
+    apiVersion: v2
+    appVersion: v2.7.0
+    created: "2026-10-30T17:10:53.261928934Z"
+    description: A modern, fully static, fast, secure fully proxied, highly customizable
+      application dashboard with integrations for over 100 services and translations
+      into multiple languages.
+    digest: 6bf9a0cba8d0d2121078b5377211feeee6c15533f176162fdf6950e3b451e38a
+    home: https://github.com/gethomepage/homepage
+    icon: https://raw.githubusercontent.com/gethomepage/homepage/dev/public/mstile-310x310.png
+    keywords:
+    - homepage
+    - dashboard
+    - docker
+    - kubernetes
+    - services
+    maintainers:
+    - name: UnknownIQ
+    name: homepage
+    sources:
+    - https://github.com/gethomepage/homepage
+    type: application
+    urls:
+    - https://github.com/UnknownIQ/helm-charts/releases/download/homepage-1.8.9/homepage-1.8.9.tgz
+    version: 1.8.9
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
           breaking: true
           description: Update homepage to v2.2.0
     apiVersion: v2
@@ -708,6 +763,37 @@ entries:
     - https://github.com/UnknownIQ/helm-charts/releases/download/homepage-1.7.1/homepage-1.7.1.tgz
     version: 1.7.1
   searxng:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: changed
+          description: Update searxng to 2026.10.30-1cd13d98d, valkey chart to 0.12.1
+    apiVersion: v2
+    appVersion: 2026.10.30-1cd13d98d
+    created: "2026-10-30T17:10:53.468427146Z"
+    dependencies:
+    - condition: valkey.enabled
+      name: valkey
+      repository: https://valkey-io.github.io/valkey-helm/
+      version: 0.12.1
+    description: A privacy-respecting, hackable metasearch engine that aggregates
+      results from various search services without tracking users.
+    digest: 653a24323de213c8bf8cc25dbc2b04797aac2949d00aa9f32beedaa337eb0d51
+    home: https://github.com/searxng/searxng
+    icon: https://raw.githubusercontent.com/searxng/searxng/master/client/simple/src/brand/searxng.svg
+    keywords:
+    - searxng
+    - search
+    - metasearch
+    - privacy
+    maintainers:
+    - name: UnknownIQ
+    name: searxng
+    sources:
+    - https://github.com/searxng/searxng
+    type: application
+    urls:
+    - https://github.com/UnknownIQ/helm-charts/releases/download/searxng-0.1.15/searxng-0.1.15.tgz
+    version: 0.1.15
   - annotations:
       artifacthub.io/changes: |
         - kind: changed
@@ -1149,4 +1235,4 @@ entries:
     urls:
     - https://github.com/UnknownIQ/helm-charts/releases/download/searxng-0.1.0/searxng-0.1.0.tgz
     version: 0.1.0
-generated: "2026-09-09T07:59:32.347726452Z"
+generated: "2026-10-30T17:10:53.468567738Z"
