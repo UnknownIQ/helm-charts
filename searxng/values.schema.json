@@ -452,6 +452,10 @@
             "open_metrics": {
               "type": "string",
               "description": "Secret password to expose Prometheus OpenMetrics API at /metrics"
+            },
+            "contact_url": {
+              "type": "string",
+              "description": "Contact URL of the instance operator, required by the wikipedia engine"
             }
           }
         },

@@ -83,6 +83,9 @@ config:
     instance_name: "SearXNG"
     enable_metrics: true
     open_metrics: ""  # Set to a secret password to expose Prometheus metrics at /metrics
+    # Contact URL of the instance operator (e.g. "mailto:admin@example.com" or "https://example.com/contact").
+    # Required by the wikipedia engine (Wikimedia User-Agent policy): when empty, the wikipedia engine is disabled.
+    contact_url: ""
 
   search:
     safe_search: 0
@@ -209,8 +212,7 @@ volumes: []
 # Valkey (Redis alternative) for rate limiting support
 valkey:
   enabled: false
-  # Valkey chart configuration
-  master:
-    persistence:
-      enabled: true
-      size: 1Gi
+  # Valkey chart configuration (https://github.com/valkey-io/valkey-helm)
+  persistence:
+    enabled: true
+    size: 1Gi

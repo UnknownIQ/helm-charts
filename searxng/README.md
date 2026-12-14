@@ -1,6 +1,6 @@
 # searxng
 
-![Version: 0.1.15](https://img.shields.io/badge/Version-0.1.15-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.10.30-1cd13d98d](https://img.shields.io/badge/AppVersion-2026.10.30--1cd13d98d-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.12.12-24d2ed53d](https://img.shields.io/badge/AppVersion-2026.12.12--24d2ed53d-informational?style=flat-square)
 [![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/package/helm/unknowniq/searxng)](https://artifacthub.io/packages/helm/unknowniq/searxng)
 
 A privacy-respecting, hackable metasearch engine that aggregates results from various search services without tracking users.
@@ -21,7 +21,7 @@ A privacy-respecting, hackable metasearch engine that aggregates results from va
 
 | Repository | Name | Version |
 |------------|------|---------|
-| https://valkey-io.github.io/valkey-helm/ | valkey | 0.12.1 |
+| https://valkey-io.github.io/valkey-helm/ | valkey | 1.1.1 |
 
 ## Values
 
@@ -42,6 +42,7 @@ A privacy-respecting, hackable metasearch engine that aggregates results from va
 | config.engines[3].name | string | `"github"` |  |
 | config.engines[4].disabled | bool | `false` |  |
 | config.engines[4].name | string | `"stackoverflow"` |  |
+| config.general.contact_url | string | `""` |  |
 | config.general.enable_metrics | bool | `true` |  |
 | config.general.instance_name | string | `"SearXNG"` |  |
 | config.general.open_metrics | string | `""` |  |
@@ -131,8 +132,8 @@ A privacy-respecting, hackable metasearch engine that aggregates results from va
 | serviceMonitor.scrapeTimeout | string | `"10s"` |  |
 | tolerations | list | `[]` |  |
 | valkey.enabled | bool | `false` |  |
-| valkey.master.persistence.enabled | bool | `true` |  |
-| valkey.master.persistence.size | string | `"1Gi"` |  |
+| valkey.persistence.enabled | bool | `true` |  |
+| valkey.persistence.size | string | `"1Gi"` |  |
 | volumeMounts | list | `[]` |  |
 | volumes | list | `[]` |  |
 

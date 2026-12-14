@@ -58,7 +58,7 @@ spec:
               mountPath: /etcdctl-bin
           containers:
           - name: etcd-backup
-            image: amazon/aws-cli:2.39.2
+            image: amazon/aws-cli:2.43.7
             imagePullPolicy: IfNotPresent
             command: ["/bin/sh", "/scripts/backup.sh"]
             securityContext:
