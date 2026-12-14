@@ -2,8 +2,8 @@ apiVersion: v2
 name: searxng
 description: A privacy-respecting, hackable metasearch engine that aggregates results from various search services without tracking users.
 type: application
-version: 0.1.15
-appVersion: "2026.10.30-1cd13d98d"
+version: 0.2.0
+appVersion: "2026.12.12-24d2ed53d"
 keywords:
   - searxng
   - search
@@ -18,9 +18,20 @@ icon: https://raw.githubusercontent.com/searxng/searxng/master/client/simple/src
 annotations:
   artifacthub.io/changes: |
     - kind: changed
-      description: Update searxng to 2026.10.30-1cd13d98d, valkey chart to 0.12.1
+      description: Update searxng to 2026.12.12-24d2ed53d
+    - kind: changed
+      breaking: true
+      description: Update valkey chart to 1.1.1 (Valkey 9.x); valkey persistence is now configured via valkey.persistence
+    - kind: added
+      description: Add config.general.contact_url (required by the wikipedia engine since SearXNG 2026.12)
+    - kind: fixed
+      description: Do not render valkey.url when valkey is disabled (newer SearXNG crashes on url "false")
+    - kind: fixed
+      description: Wait for Valkey before starting SearXNG so the limiter is not silently disabled
+    - kind: fixed
+      description: Valkey URL now matches the valkey subchart Service name for any release name
 dependencies:
   - name: valkey
-    version: "0.12.1"
+    version: "1.1.1"
     repository: https://valkey-io.github.io/valkey-helm/
     condition: valkey.enabled

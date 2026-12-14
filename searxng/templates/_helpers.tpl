@@ -92,14 +92,34 @@ Get secret name for SearXNG
 {{- end }}
 
 {{/*
+Valkey Service host
+Mirrors the valkey subchart's "valkey.fullname" helper so it matches the Service it creates.
+*/}}
+{{- define "searxng.valkeyHost" -}}
+{{- if .Values.valkey.fullnameOverride }}
+{{- .Values.valkey.fullnameOverride | trunc 63 | trimSuffix "-" }}
+{{- else }}
+{{- $name := default "valkey" .Values.valkey.nameOverride }}
+{{- if contains $name .Release.Name }}
+{{- .Release.Name | trunc 63 | trimSuffix "-" }}
+{{- else }}
+{{- printf "%s-%s" .Release.Name $name | trunc 63 | trimSuffix "-" }}
+{{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
+Valkey Service port
+*/}}
+{{- define "searxng.valkeyPort" -}}
+{{- (.Values.valkey.service).port | default 6379 }}
+{{- end }}
+
+{{/*
 Valkey connection URL
 */}}
 {{- define "searxng.valkeyUrl" -}}
-{{- if .Values.valkey.enabled }}
-{{- printf "valkey://%s-valkey:6379/0" (include "searxng.fullname" .) }}
-{{- else }}
-{{- printf "false" }}
-{{- end }}
+{{- printf "valkey://%s:%s/0" (include "searxng.valkeyHost" .) (include "searxng.valkeyPort" .) }}
 {{- end }}
 
 {{/*
@@ -134,9 +154,6 @@ Returns the merged YAML as a string
     "public_instance" .Values.config.server.public_instance
     "image_proxy" .Values.config.server.image_proxy
     "method" .Values.config.server.method
-  )
-  "valkey" (dict
-    "url" (include "searxng.valkeyUrl" .)
   )
   "ui" (dict
     "default_theme" .Values.config.ui.default_theme
@@ -193,9 +210,17 @@ Returns the merged YAML as a string
     )
   )
 }}
+{{- /* Add valkey only when enabled: any non-empty valkey.url makes SearXNG try to connect */ -}}
+{{- if .Values.valkey.enabled }}
+{{- $_ := set $defaultConfig "valkey" (dict "url" (include "searxng.valkeyUrl" .)) }}
+{{- end }}
 {{- /* Add open_metrics if defined */ -}}
 {{- if .Values.config.general.open_metrics }}
 {{- $_ := set $defaultConfig.general "open_metrics" .Values.config.general.open_metrics }}
+{{- end }}
+{{- /* Add contact_url if defined (required by the wikipedia engine) */ -}}
+{{- if .Values.config.general.contact_url }}
+{{- $_ := set $defaultConfig.general "contact_url" .Values.config.general.contact_url }}
 {{- end }}
 {{- /* Merge with extra config */ -}}
 {{- $merged := mergeOverwrite $defaultConfig .Values.extraConfig }}

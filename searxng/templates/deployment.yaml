@@ -49,6 +49,22 @@ spec:
           mountPath: /searxng
         - name: config-map
           mountPath: /configmap
+      {{- if .Values.valkey.enabled }}
+      # SearXNG only enables the limiter if Valkey is reachable at startup, so wait for it
+      - name: wait-for-valkey
+        image: "{{ .Values.initContainerImage.repository }}:{{ .Values.initContainerImage.tag }}"
+        imagePullPolicy: {{ .Values.initContainerImage.pullPolicy }}
+        command:
+        - sh
+        - -c
+        - |
+          until printf 'PING\r\n' | timeout 5 nc -w 2 {{ include "searxng.valkeyHost" . }} {{ include "searxng.valkeyPort" . }} 2>/dev/null | grep -qE 'PONG|NOAUTH'; do
+            echo "waiting for valkey at {{ include "searxng.valkeyHost" . }}:{{ include "searxng.valkeyPort" . }}"
+            sleep 2
+          done
+        resources:
+          {{- toYaml .Values.initContainerResources | nindent 12 }}
+      {{- end }}
       containers:
       - name: {{ .Chart.Name }}
         securityContext:
