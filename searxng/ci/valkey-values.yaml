@@ -1,0 +1,3 @@
+# Valkey enabled (rate limiter)
+valkey:
+  enabled: true

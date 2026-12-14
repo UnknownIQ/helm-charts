@@ -119,11 +119,7 @@ Valkey Service port
 Valkey connection URL
 */}}
 {{- define "searxng.valkeyUrl" -}}
-{{- if .Values.valkey.enabled }}
 {{- printf "valkey://%s:%s/0" (include "searxng.valkeyHost" .) (include "searxng.valkeyPort" .) }}
-{{- else }}
-{{- printf "false" }}
-{{- end }}
 {{- end }}
 
 {{/*
@@ -158,9 +154,6 @@ Returns the merged YAML as a string
     "public_instance" .Values.config.server.public_instance
     "image_proxy" .Values.config.server.image_proxy
     "method" .Values.config.server.method
-  )
-  "valkey" (dict
-    "url" (include "searxng.valkeyUrl" .)
   )
   "ui" (dict
     "default_theme" .Values.config.ui.default_theme
@@ -217,6 +210,10 @@ Returns the merged YAML as a string
     )
   )
 }}
+{{- /* Add valkey only when enabled: any non-empty valkey.url makes SearXNG try to connect */ -}}
+{{- if .Values.valkey.enabled }}
+{{- $_ := set $defaultConfig "valkey" (dict "url" (include "searxng.valkeyUrl" .)) }}
+{{- end }}
 {{- /* Add open_metrics if defined */ -}}
 {{- if .Values.config.general.open_metrics }}
 {{- $_ := set $defaultConfig.general "open_metrics" .Values.config.general.open_metrics }}

@@ -25,6 +25,8 @@ annotations:
     - kind: added
       description: Add config.general.contact_url (required by the wikipedia engine since SearXNG 2026.12)
     - kind: fixed
+      description: Do not render valkey.url when valkey is disabled (newer SearXNG crashes on url "false")
+    - kind: fixed
       description: Wait for Valkey before starting SearXNG so the limiter is not silently disabled
     - kind: fixed
       description: Valkey URL now matches the valkey subchart Service name for any release name
