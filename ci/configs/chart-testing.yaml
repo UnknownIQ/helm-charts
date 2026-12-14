@@ -8,3 +8,5 @@ validate-maintainers: true
 validate-yaml: true
 exclude-deprecated: true
 debug: true
+chart-repos:
+  - valkey=https://valkey-io.github.io/valkey-helm/
